@@ -334,7 +334,7 @@ mobilePieces.forEach(p=>{p.setAttribute('tabindex','0');p.setAttribute('role','b
 let slide=-1,playing=false,autoTimer=null;
 function stopTimer(){clearTimeout(autoTimer);autoTimer=null;}
 function mobileClear(){mobileCurrent=null;mobilePieces.forEach((p,i)=>{p.setAttribute('aria-pressed','false');for(const a of ['fill','stroke']){const c=originals[i][a];if(c!==null)p.setAttribute(a,c)}});$('mobileCard').hidden=true;$('mobilePhotos').replaceChildren();}
-const MOBILE_INTERVAL=7000;
+const MOBILE_INTERVAL=8500;
 function schedule(){stopTimer();if(!playing||document.hidden||!isMobileDevice())return;autoTimer=setTimeout(()=>showSlide(slide<0?0:(slide+1)%sequence.length),slide<0?1500:MOBILE_INTERVAL);}
 function showSlide(i){stopTimer();slide=i;if(i<0)mobileClear();else if(compactMode())paintCompact(sequence[i]);else mobileSelect(sequence[i]);schedule();}
 function startMobile(){playing=!reduced.matches;showSlide(compactMode()?-1:selectedFromHash());}
