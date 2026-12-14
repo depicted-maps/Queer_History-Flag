@@ -1,0 +1,334 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Queer_PPS_PoC — People Behind the Colors · Version 0.9.1</title><style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#002033;min-height:100%;font-family:Georgia, 'Times New Roman', serif;color:#fff}
+body{display:grid;place-items:center;min-height:100vh}
+.stage{position:relative;width:min(100vw,177.7778vh);aspect-ratio:16/9;background:#002033;overflow:hidden;container-type:inline-size}
+svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.piece{cursor:pointer;transition:filter .65s ease, opacity .65s ease}
+.active .piece:not(.selected){filter:none;opacity:1}
+.reveal{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .85s ease}
+.active .reveal{opacity:1}
+.portrait-wrap{position:absolute;bottom:0;width:46%;height:84%;overflow:visible;z-index:4}.portrait-wrap.has-caption{bottom:1.2%;height:82%}.portrait-wrap.has-caption .portrait{bottom:5.1cqw;height:108%}.portrait-caption{position:absolute;left:8%;right:8%;bottom:0;display:block;padding:.45em .6em;background:rgba(0,32,51,.84);border-radius:.55em;text-align:center;font:1.15cqw Georgia,serif;line-height:1.15;text-shadow:0 1px 5px #00101b;box-shadow:0 6px 18px rgba(0,0,0,.18)}.portrait-caption[hidden]{display:none}
+.portrait-wrap.left{left:-2.5%}
+.portrait-wrap.right{right:-2.5%}
+.portrait{position:absolute;bottom:0;height:120%;width:auto;max-width:none;object-fit:contain;filter:drop-shadow(0 18px 28px rgba(0,0,0,.18));
+  mask-image:radial-gradient(ellipse at 50% 42%, rgba(0,0,0,1) 56%, rgba(0,0,0,.96) 69%, rgba(0,0,0,.65) 80%, rgba(0,0,0,.15) 92%, transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 42%, rgba(0,0,0,1) 56%, rgba(0,0,0,.96) 69%, rgba(0,0,0,.65) 80%, rgba(0,0,0,.15) 92%, transparent 100%);
+}
+.left .portrait{left:0;transform:translateX(-2%)}
+.right .portrait{right:0;transform:translateX(2%)}
+.words{position:absolute;z-index:6;width:38%;max-width:38%; text-shadow:0 3px 16px rgba(0,0,0,.42); transition:opacity .6s ease}
+.words.left{left:5%; top:5%; text-align:left}
+.words.right{right:5%; top:5%; text-align:left}
+.year{font-size:4.4cqw;line-height:1.04;font-weight:400;letter-spacing:.01em}
+.name{margin-top:22px;font-size:2.25cqw;line-height:1.12}
+.life{margin-top:.4%;font-size:2.25cqw;color:#f4f4f4}
+.meaning{margin-top:1%;font-size:4.4cqw;line-height:1.04}
+.desc{margin-top:2%;font-size:2.25cqw;line-height:1.35;color:#f3f5f6}
+
+.piece{transition:fill .65s ease,stroke .65s ease;outline:none}
+.piece:focus-visible{stroke:#fff;stroke-width:3px}
+.words{width:38%;max-width:38%;top:5%;transition:opacity .6s ease; text-shadow:0 2px 5px #00101b,0 0 12px #00101b,0 0 22px #00101b}
+.portrait-wrap{pointer-events:none;transition:opacity .6s ease}
+.portrait{height:100%;max-width:100%;width:auto;object-fit:contain;mask-image:none;-webkit-mask-image:none;filter:none}
+.portrait-wrap.left{left:0}.portrait-wrap.right{right:0}
+.words.left{left:4%;right:auto}.words.right{right:4%;left:auto}
+.source-link{display:inline-block;pointer-events:auto;color:#d6e7ee;font:clamp(12px,1.1cqw,18px) Arial,sans-serif;margin-top:1.2em;text-underline-offset:3px}
+.source-link[hidden]{display:none}
+.note{position:absolute;bottom:1.2%;left:2%;font:clamp(9px,.75cqw,12px) Arial,sans-serif;color:#bdcbd2;pointer-events:none;z-index:7}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#meaningGroup{transition:opacity .6s ease}
+.baker #meaningGroup{min-height:18cqw}
+.portrait-wrap{width:45%;height:92%}
+.portrait{height:100%;width:100%;object-fit:contain;object-position:bottom center;transform:none!important}
+.portrait-wrap.left{left:0}.portrait-wrap.right{right:0}
+#memorial{position:absolute;left:5%;top:58%;width:38%;z-index:6;color:#d4e0e6;font-size:1.7cqw;line-height:1.4;text-shadow:0 2px 6px #00101b}
+#memorial[hidden]{display:none}.memorial-title{font-size:2.4cqw}
+.black-state .name{margin-top:5cqw}.black-state .words{width:38%}
+.black-state #portraitSource{display:none}
+.creator-links{display:flex;flex-wrap:wrap;gap:1em}.creator-links[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){#meaningGroup{transition:none!important}}
+
+#memorial{left:0;top:auto;bottom:0;width:53%;height:90%;z-index:5;pointer-events:none}
+#memorial img{width:100%;height:100%;object-fit:contain;object-position:left bottom;display:block}
+#memorialCredit{position:absolute;bottom:1.2%;left:1.5%;right:2%;font:clamp(9px,.8cqw,13px) Arial,sans-serif;text-shadow:0 1px 5px #00101b;background:rgba(0,32,51,.78);padding:.4em .6em;color:white}
+.black-state #note{display:none}
+.black-state .words{right:4%;width:39%;max-width:39%}
+.black-state .name{margin-top:3cqw}
+
+/* v4: individual photographic assets, no decorative elements. */
+#creatorPair{position:absolute;right:3%;bottom:0;width:39%;height:43%;display:flex;align-items:flex-end;justify-content:space-evenly;gap:1%;z-index:5;pointer-events:none;transition:opacity .6s ease}
+#creatorPair[hidden]{display:none}
+#creatorPair figure{margin:0;position:relative;width:49%;height:100%;display:flex;align-items:center;flex-direction:column;justify-content:flex-end}
+#creatorPair img{width:100%;height:91%;object-fit:contain;object-position:bottom center;min-height:0}
+#creatorPair figcaption{font:1.15cqw Georgia,serif;text-align:center;line-height:1.2;text-shadow:0 1px 5px #00101b;padding:.35em .2em;background:#002033d9;width:100%}
+.black-state .words{top:5%;right:4%;width:39%;max-width:39%}
+.black-state .year,.black-state .meaning{font-size:3.7cqw}
+.black-state .desc{font-size:1.95cqw;line-height:1.26}
+.black-state .name{margin-top:1.2cqw;font-size:1.9cqw}
+.black-state .life{font-size:1.7cqw}
+#memorial{width:55%;height:88%;left:0}
+#memorialCredit{font-size:.72cqw}
+.portrait-wrap.right.tambourine{width:49%;height:90%}
+.portrait-wrap.right.tambourine .portrait{object-position:right bottom}
+#note{max-width:47%}
+
+/* v5: independent layers, original flag geometry retained. */
+body{overflow:hidden}
+.stage.black-state{overflow:visible}
+.piece[data-key="black"].selected{stroke:#a7bdc9;stroke-width:3;stroke-linejoin:round}
+.black-state #memorial{left:calc((100% - 100vw)/2);bottom:0;top:auto;width:57%;height:auto;z-index:5}
+.black-state #memorial img{width:100%;height:auto;object-fit:contain;display:block;mask-image:linear-gradient(to top,transparent 0%,#000 4.5%);-webkit-mask-image:linear-gradient(to top,transparent 0%,#000 4.5%)}
+.black-state #memorialCredit{left:1.5%;right:auto;bottom:.6%;background:none;font-size:.65cqw;text-shadow:0 1px 4px #00101b;max-width:95%}
+.black-state .words{top:4.5%;right:3%;width:40%;max-width:40%}
+.black-state .year,.black-state .meaning{font-size:3.35cqw}
+.black-state .desc{font-size:1.85cqw;line-height:1.25}
+.black-state .name{white-space:pre-line;font-size:1.95cqw;line-height:1.22;margin-top:1.15cqw}
+.black-state .life{display:none}
+#creatorPair{right:2%;width:35%;height:46%;bottom:1%;gap:0;align-items:flex-end;justify-content:center}
+#creatorPair figure:first-child{width:47%;height:100%;z-index:2}
+#creatorPair figure:last-child{width:58%;height:94%;margin-left:-5%}
+#creatorPair img{height:100%;width:100%;object-fit:contain;object-position:bottom center;mask-image:linear-gradient(to top,transparent 0%,#000 9%);-webkit-mask-image:linear-gradient(to top,transparent 0%,#000 9%)}
+#creatorPair figure:first-child img{transform:rotate(-3deg);transform-origin:bottom center}
+#creatorPair figcaption{display:none}
+
+/* v6 — black-stripe layout only */
+.black-state #memorial{width:66.94%}
+.black-state .words{top:4.5%;left:22%;right:auto;width:56%;max-width:56%;text-align:center}
+.black-state .year,.black-state .meaning{font-size:3.15cqw}
+.black-state .desc{font-size:1.8cqw;line-height:1.25}
+.black-state .name{position:fixed;right:4vw;top:25vh;text-align:left;margin:0;font-size:1.8cqw}
+.black-state #creatorPair{right:-3%;width:40%;height:50%;bottom:1%;}
+.black-state #creatorPair figure:first-child{height:100%;width:48%}
+.black-state #creatorPair figure:last-child{height:98%;width:56%;margin-left:-4%}
+.black-state #creatorPair img{mask-image:linear-gradient(to top,transparent 0%,#000 5%);-webkit-mask-image:linear-gradient(to top,transparent 0%,#000 5%)}
+.black-state #creatorPair figure:first-child img{transform:rotate(-1deg)}
+
+/* Version 8: consistent independent portrait captions */
+.portrait-wrap.has-caption,.portrait-wrap.right.tambourine.has-caption{margin:0;bottom:3%;height:92%;width:45%}
+.portrait-wrap.has-caption .portrait,.portrait-wrap.right.tambourine.has-caption .portrait{bottom:13%;height:87%;width:100%;object-position:bottom center}
+.portrait-caption{left:0;right:0;bottom:0;padding:0;background:none;border-radius:0;box-shadow:none;font:2.05cqw Georgia,serif;line-height:1.15;text-align:center;white-space:pre-line;height:11%;display:flex;align-items:center;justify-content:center;text-shadow:0 2px 5px #00101b,0 0 12px #00101b}
+.portrait-wrap.monica{width:48%;}
+.portrait-wrap.monica .portrait{object-position:bottom center;mask-image:none;-webkit-mask-image:none}
+#creatorPair figcaption{display:block;background:none;padding:0;font:1.7cqw Georgia,serif;line-height:1.15;white-space:pre-line;flex:none;min-height:2.5cqw}
+.black-state #creatorPair{bottom:3%;height:49%;right:-3%}
+.black-state #creatorPair img{height:calc(100% - 3.1cqw);flex:1;min-height:0;mask-image:none;-webkit-mask-image:none}
+#name:empty,#life:empty{display:none}
+/* V9 preliminary release candidate */
+.piece[data-key="black"].selected{stroke:none;stroke-width:0}.piece:focus-visible{stroke-width:inherit;stroke:inherit}.hover-outline{fill:none;stroke:#D6EAF5;stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none;stroke-linejoin:round}.portrait-wrap.has-caption .portrait,.portrait-wrap.right.tambourine.has-caption .portrait,.portrait-wrap.monica .portrait{mask-image:linear-gradient(to top,transparent 0%,#000 15%);-webkit-mask-image:linear-gradient(to top,transparent 0%,#000 15%);bottom:17%;height:82%}.portrait-caption{height:16%;font-size:1.7cqw;line-height:1.2;white-space:pre-line;display:flex;align-items:center;justify-content:center}.portrait-wrap.valentino{width:49%;height:98%;right:0}.portrait-wrap.valentino .portrait{height:91%;bottom:16%;object-position:bottom center}.black-state #creatorPair img{mask-image:linear-gradient(to top,transparent 0%,#000 15%);-webkit-mask-image:linear-gradient(to top,transparent 0%,#000 15%);height:calc(100% - 5cqw)}#creatorPair figcaption{font-size:1.15cqw;min-height:4.2cqw;line-height:1.25}.black-state #creatorPair{height:55%;right:0;width:40%;bottom:2%}.black-state #creatorPair figure:first-child{width:48%}.black-state #creatorPair figure:last-child{width:52%;margin-left:0}.portrait-caption{display:block;font-size:1.25cqw;line-height:1.35;padding:0 1.1cqw;white-space:pre-line}.portrait-wrap.has-caption{margin:0}.black-state #creatorPair figcaption{font-size:.94cqw;line-height:1.2}.name{white-space:pre-line}.portrait-caption[hidden]{display:none}
+/* Version 0.2 — display-only refinements */
+.stage:not(.black-state) .words.right{top:5%}
+.stage:not(.black-state) .words.right .year{height:4.576cqw}
+.stage:not(.black-state) .words.right .meaning{min-height:9.152cqw; margin-top:.38cqw}
+.stage:not(.black-state) .words.right .desc{margin-top:.76cqw}
+.portrait-wrap.valentino.has-caption{height:98%;width:49%;bottom:0;margin:0;right:0}
+.portrait-wrap.valentino.has-caption .portrait{height:68.25%;bottom:17%;width:100%;object-fit:contain;object-position:bottom center;mask-image:none;-webkit-mask-image:none}
+#memorial.outgoing{left:calc((100% - 100vw)/2);bottom:0;top:auto;width:66.94%;height:auto;z-index:5;transition:opacity 1.5s ease-in-out}
+#memorial.outgoing img{width:100%;height:auto;object-fit:contain;display:block;mask-image:linear-gradient(to top,transparent 0%,#000 4.5%);-webkit-mask-image:linear-gradient(to top,transparent 0%,#000 4.5%)}
+#memorial.outgoing #memorialCredit{left:1.5%;right:auto;bottom:.6%;background:none;font-size:.65cqw;text-shadow:0 1px 4px #00101b;max-width:95%}
+.stage.crossfade .words,.stage.crossfade .portrait-wrap,.stage.crossfade #meaningGroup{transition:opacity 1.5s ease-in-out}
+@media(prefers-reduced-motion:reduce){#memorial.outgoing,.stage.crossfade .words,.stage.crossfade .portrait-wrap,.stage.crossfade #meaningGroup{transition:none!important}}
+/* Version 0.3: lift paired designers 60 design pixels; retain captions. */
+.black-state #creatorPair{bottom:calc(2% + 3.75cqw)}
+.portrait-wrap.carpenter.has-caption{width:49%;height:98%;right:0;bottom:0}
+.portrait-wrap.carpenter.has-caption .portrait{height:78.4875%;bottom:17%;width:100%;object-fit:contain;object-position:bottom center;mask-image:linear-gradient(to top,transparent 0%,#000 15%);-webkit-mask-image:linear-gradient(to top,transparent 0%,#000 15%)}
+.portrait-caption{font-size:1.18cqw;line-height:1.28;height:16%}
+.black-state #creatorPair figcaption{font-size:.94cqw;line-height:1.2;min-height:5.8cqw}
+
+/* v0.8.2: device-aware presentation. Narrow desktop iframes remain desktop. */
+#mobileExperience{display:none}
+#desktopHeading{font:normal clamp(18px,2.5vw,34px)/1.15 Georgia,serif;text-align:center;margin:0;padding:0;display:flex;align-items:center;justify-content:center;height:100%;width:100%}
+body{--title-height:clamp(32px,5vh,50px);grid-template-rows:var(--title-height) minmax(0,1fr);height:100vh;min-height:0}
+#stage{width:min(100vw,calc((100vh - var(--title-height))*1.777778));align-self:center}
+#stage:not(.active) #note{display:none}
+.portrait-wrap.valentino.has-caption .portrait{height:81.9%;bottom:17%;mask-image:none;-webkit-mask-image:none}
+/* Valentino review: 45 design px lift, 2.5% diffuse bottom fade */
+.portrait-wrap.valentino.has-caption .portrait{height:calc(81.9% - 2cqw);bottom:calc(17% + 2.8125cqw);mask-image:linear-gradient(to top,transparent 0%,#000 2.5%);-webkit-mask-image:linear-gradient(to top,transparent 0%,#000 2.5%)}
+
+.portrait-wrap.valentino.has-caption .portrait{height:calc(81.9% - 2cqw + 2.5cqw);bottom:calc(17% + 2.8125cqw - 2.5cqw);mask-image:linear-gradient(to top,transparent 0%,rgba(0,0,0,.10) 1%,rgba(0,0,0,.5) 2.5%,rgba(0,0,0,.90) 4%,#000 5%);-webkit-mask-image:linear-gradient(to top,transparent 0%,rgba(0,0,0,.10) 1%,rgba(0,0,0,.5) 2.5%,rgba(0,0,0,.90) 4%,#000 5%)}
+
+/* 0.9.1 — mobile: full-height flag, shared historical content, no toolbar. */
+html.mobile-mode,html.mobile-mode body{height:100%;min-height:0;overflow:hidden}
+html.mobile-mode body{display:block;width:100%;align-items:normal;justify-items:normal}
+.mobile-mode #desktopHeading,.mobile-mode #stage{display:none}
+.mobile-mode #mobileExperience{display:block;width:100%;height:100vh;height:100dvh;overflow:hidden;padding:clamp(28px,5vh,50px) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#mobileCanvas{position:relative;width:100%;height:100%;isolation:isolate;container-type:inline-size;overflow:hidden}
+#mobileFlag{position:absolute;inset:0;z-index:0}
+#mobileFlag svg{width:100%;height:100%;display:block}
+#mobileFlag .piece{cursor:pointer;touch-action:manipulation}
+#mobileFlag .piece:focus-visible{stroke:#fff;stroke-width:4px}
+#mobileCard{position:absolute;inset:0;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:3px;padding:3% 5% 2%;pointer-events:none;text-shadow:0 2px 5px #00101b,0 0 12px #00101b}
+#mobileCard[hidden]{display:none}
+#mobileCopy{min-width:0;max-width:100%;text-align:left}
+#mobileYear{font-size:clamp(24px,7.8cqw,42px);line-height:1.03}
+#mobileMeaning{font-size:clamp(23px,7.5cqw,40px);line-height:1.05;font-weight:400;margin:2px 0 4px}
+#mobileDesc{font-size:clamp(15px,4.4cqw,22px);line-height:1.24;margin:0;max-width:100%}
+#mobilePhotos{min-height:0;min-width:0;display:flex;justify-content:center;align-items:stretch;gap:4px}
+#mobilePhotos figure{margin:0;min-height:0;min-width:0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px}
+#mobilePhotos img{display:block;width:100%;flex:1;min-height:0;height:0;object-fit:contain;object-position:center bottom;mask-image:linear-gradient(to top,transparent,#000 15%);-webkit-mask-image:linear-gradient(to top,transparent,#000 15%)}
+#mobilePhotos .mobile-valentino img{mask-image:linear-gradient(to top,transparent 0%,rgba(0,0,0,.1) 1%,rgba(0,0,0,.5) 2.5%,rgba(0,0,0,.9) 4%,#000 5%);-webkit-mask-image:linear-gradient(to top,transparent 0%,rgba(0,0,0,.1) 1%,rgba(0,0,0,.5) 2.5%,rgba(0,0,0,.9) 4%,#000 5%)}
+#mobilePhotos figcaption{flex:none;text-align:center;white-space:pre-line;font-size:clamp(12px,3.65cqw,17px);line-height:1.15;padding:2px 0}
+#mobilePhotos a{pointer-events:auto;color:#d6e7ee;font:11px/1.2 Arial,sans-serif;text-underline-offset:2px;padding:2px}
+#mobileCredit{font:9px/1.15 Arial,sans-serif;color:#d6e7ee;text-align:center;margin:1px 0 0}
+#mobileCard.black-composition #mobileMeaning{font-size:clamp(20px,6.2cqw,32px)}
+#mobileCard.black-composition #mobilePhotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,.8fr) minmax(0,1.2fr);gap:3px}
+#mobilePhotos .mobile-memorial{grid-column:1/-1;grid-row:1}
+#mobilePhotos .mobile-memorial img{mask-image:linear-gradient(to top,transparent,#000 5%);-webkit-mask-image:linear-gradient(to top,transparent,#000 5%)}
+#mobileCard.black-composition figcaption{font-size:clamp(10px,2.9cqw,14px)}
+#mobileCard.black-composition #mobilePhotos a{font-size:10px}
+.mobile-reveal{animation:mobileReveal .25s ease both}
+@keyframes mobileReveal{from{opacity:.15}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.mobile-reveal{animation:none}}
+@media(orientation:landscape) and (max-height:550px){
+.mobile-mode #mobileExperience{padding-top:clamp(20px,5vh,28px)}
+#mobileCard{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr) auto;padding:1% 4%;gap:4px}
+#mobileCopy{align-self:center;grid-column:1;grid-row:1}
+#mobilePhotos{grid-column:2;grid-row:1}
+#mobileCard.subject-left #mobileCopy{grid-column:2}#mobileCard.subject-left #mobilePhotos{grid-column:1}
+#mobileYear,#mobileMeaning{font-size:clamp(20px,3.7cqw,32px)}#mobileDesc{font-size:clamp(13px,2.2cqw,17px)}
+#mobilePhotos figcaption{font-size:12px}#mobileCredit{grid-column:1/-1;grid-row:2}
+#mobileCard.black-composition #mobileMeaning{font-size:23px}#mobileCard.black-composition #mobilePhotos{grid-template-rows:minmax(0,.7fr) minmax(0,1.3fr)}
+#mobileCard.black-composition figcaption{font-size:10px}
+}
+</style><!-- v0.7: full-product browser verification; v0.6: equal chevron thickness; v0.5: eight user-supplied final PNGs embedded unchanged. Captions are paraphrases, not direct quotations. Historical references: https://gilbertbaker.com/biography/ ; https://www.si.edu/stories/who-designed-transgender-flag ; https://www.vam.ac.uk/articles/the-progress-pride-flag ; https://morgancarpenter.com/intersex-flag/ ; https://www.cooperhewitt.org/2023/06/20/intersex-inclusive-progress-pride-flag-at-the-smithsonian/ . Existing lifespan placeholders for Hikes and Quasar remain provisional. Private review, image permissions unverified. -->
+</head><body><!-- V10 preview package. Provisional biographical placeholders retained where verification is still pending. Geographic and lifespan placeholders are unverified; population figures carried forward from prior research. Private proposal, not cleared for publication. Baker tambourine: user-supplied El País photograph, previously attributed to Astrid Stawiarz/Getty Images (credit not independently verified). AJ Hikes and Daniel Quasar: user-supplied photographs; photographer attribution pending. Version 8 embeds an AI-assisted reconstruction of Monica Helms holding her flag, including outpainted flag and clothing; not an unaltered archival photograph. Birth years for Hikes and Quasar supplied by user; verification pending. Version 7 adds name-and-lifespan captions beneath the Gilbert Baker portraits and lifts the portraits to leave clear room for those labels. Version 6 includes illustrative quilt texture extension, local alpha recovery, and reconstructed monument taper and marble color transition. Version 5 extends the monument and Quasar’s lower arm and seated body using illustrative reconstruction; not documentary evidence. Three new portraits: original pixels with background masks, no generative facial edits. Existing red-shirt Baker portrait: AI-assisted torso extension. Memorial: AI-assisted reconstruction of a user-supplied historical photograph, not unaltered documentary evidence. -->
+<h1 id="desktopHeading"></h1><main class="stage" id="stage"><svg aria-label="Interactive intersex-inclusive Progress Pride flag" viewBox="0 0 1600 900">
+<defs>
+<clipPath id="rainbowClip"><path d="M140 330 L800 610 L1460 330 L1460 900 L140 900 Z"></path></clipPath>
+</defs>
+<rect fill="#002033" height="900" id="flagBackground" width="1600" x="0" y="0"></rect>
+<g clip-path="url(#rainbowClip)">
+<rect class="piece" data-key="violet" fill="#732982" height="900" width="220" x="140" y="0"></rect>
+<rect class="piece" data-key="indigo" fill="#3251A3" height="900" width="220" x="360" y="0"></rect>
+<rect class="piece" data-key="green" fill="#43AF3B" height="900" width="220" x="580" y="0"></rect>
+<rect class="piece" data-key="yellow" fill="#F2E40B" height="900" width="220" x="800" y="0"></rect>
+<rect class="piece" data-key="orange" fill="#F49B2E" height="900" width="220" x="1020" y="0"></rect>
+<rect class="piece" data-key="red" fill="#E53231" height="900" width="220" x="1240" y="0"></rect>
+</g>
+<path class="piece" d="M140 330 L800 610 L1460 330 L1460 264 L800 544 L140 264 Z" data-key="black" fill="#000000"></path>
+<path class="piece" d="M140 264 L800 544 L1460 264 L1460 198 L800 478 L140 198 Z" data-key="brown" fill="#6B4320"></path>
+<path class="piece" d="M140 198 L800 478 L1460 198 L1460 132 L800 412 L140 132 Z" data-key="blue" fill="#78D3F4"></path>
+<path class="piece" d="M140 132 L800 412 L1460 132 L1460 66 L800 346 L140 66 Z" data-key="pink" fill="#F4A9C2"></path>
+<path class="piece" d="M140 66 L800 346 L1460 66 L1460 0 L800 280 L140 0 Z" data-key="white" fill="#ffffff"></path>
+
+<path class="piece" d="M140 0 H1460 L800 280 Z" data-key="intersexField" fill="#F9E814"></path>
+<circle class="piece" cx="800" cy="124" data-key="intersex" pointer-events="visibleStroke" fill="none" r="84" stroke="#6F2C91" stroke-width="18"></circle>
+<g id="hoverOutline" aria-hidden="true" pointer-events="none"></g></svg><div class="reveal" id="reveal"><figure class="portrait-wrap" id="portraitWrap" style="visibility:hidden"><img id="portrait" class="portrait" alt="Gilbert Baker" src="assets/queer_pps_v090/gilbert_baker_primary.png"><figcaption id="portraitCaption" class="portrait-caption" hidden>Gilbert Baker · 1951–2017</figcaption></figure><div id="words" class="words right" style="opacity:0" aria-live="polite"><div class="year" id="year"></div><div id="meaningGroup"><div class="meaning" id="meaning"></div><div class="desc" id="desc"></div></div><div class="name" id="name"></div><div class="life" id="life"></div><a id="portraitSource" class="source-link" target="_blank" rel="noopener noreferrer" hidden>View creator portrait source</a><div class="creator-links" id="creatorLinks" hidden><a class="source-link" href="https://www.phillyvoice.com/amber-hikes-philly-office-lgbt-affairs-executive-director-resigns/" target="_blank" rel="noopener noreferrer">AJ Hikes portrait source</a><a class="source-link" href="https://designsbydanielquasar.com/pages/freelance-and-commissions" target="_blank" rel="noopener noreferrer">Daniel Quasar portrait source</a></div></div><aside id="memorial" hidden><img alt="AI-assisted adaptation of a historical photograph of people embracing at the AIDS Memorial Quilt in Washington, DC" src="assets/queer_pps_v090/aids_memorial_quilt.png"><div id="memorialCredit" title="Illustrative reconstruction and textile extension; not an unaltered archival image.">Washington DC AIDS Memorial Quilt</div></aside><div id="creatorPair" hidden><figure><img src="assets/queer_pps_v090/aj_hikes.png" alt="AJ Hikes"><figcaption>AJ Hikes</figcaption></figure><figure><img src="assets/queer_pps_v090/daniel_quasar.png" alt="Daniel Quasar"><figcaption>Daniel Quasar</figcaption></figure></div></div><div class="note" id="note">Select a Color</div></main><main id="mobileExperience" aria-label="Automated flag presentation"><div id="mobileCanvas"><div id="mobileFlag"></div><section id="mobileCard" hidden aria-label="Current history"><div id="mobileCopy"><div id="mobileYear"></div><h2 id="mobileMeaning"></h2><p id="mobileDesc"></p></div><div id="mobilePhotos"></div><p id="mobileCredit"></p></section></div></main><script>
+const stories = {"violet": {"creator": "Gilbert Baker", "life": "1951\u20132017", "year": "1978", "meaningTitle": "Violet \u2014 Spirit.", "meaningDesc": "Part of Gilbert Baker\u2019s original rainbow flag, violet represents spirit.", "accent": "#7A2B8B", "side": "right"}, "indigo": {"creator": "Gilbert Baker", "life": "1951\u20132017", "year": "1978", "meaningTitle": "Blue \u2014 Harmony.", "meaningDesc": "In Baker\u2019s original set of meanings, blue signifies harmony and serenity.", "accent": "#3153AE", "side": "right"}, "green": {"creator": "Gilbert Baker", "life": "1951\u20132017", "year": "1978", "meaningTitle": "Green \u2014 Nature.", "meaningDesc": "Our connection to the natural world.", "accent": "#3AA83C", "side": "left"}, "yellow": {"creator": "Gilbert Baker", "life": "1951\u20132017", "year": "1978", "meaningTitle": "Yellow \u2014 Sunlight.", "meaningDesc": "Yellow signifies sunlight in Baker\u2019s original flag.", "accent": "#F0E60A", "side": "left"}, "orange": {"creator": "Gilbert Baker", "life": "1951\u20132017", "year": "1978", "meaningTitle": "Orange \u2014 Healing.", "meaningDesc": "Orange represents healing.", "accent": "#F49A2E", "side": "left"}, "red": {"creator": "Gilbert Baker", "life": "1951\u20132017", "year": "1978", "meaningTitle": "Red \u2014 Life.", "meaningDesc": "Red signifies life.", "accent": "#E63231", "side": "left"}, "pink": {"creator": "Monica Helms", "life": "1951\u2013", "year": "1999", "meaningTitle": "Pink \u2014 Trans pride.", "meaningDesc": "Pink represents the traditional color associated with baby girls.", "accent": "#F4A9C2", "side": "left"}, "blue": {"creator": "Monica Helms", "life": "1951\u2013", "year": "1999", "meaningTitle": "Light blue \u2014 Trans pride.", "meaningDesc": "Light blue represents the traditional color associated with baby boys.", "accent": "#78D3F4", "side": "right"}, "white": {"creator": "Monica Helms", "life": "1951\u2013", "year": "1999", "meaningTitle": "White \u2014 Trans pride.", "meaningDesc": "For those transitioning, intersex people, and people of undefined gender.", "accent": "#F5F5F5", "side": "left"}, "brown": {"creator": "AJ Hikes", "life": "1984-", "year": "2017", "meaningTitle": "Brown \u2014 Inclusion.", "meaningDesc": "The More Color More Pride campaign made LGBTQ+ people of color more visibly represented.", "accent": "#6F4520", "side": "left"}, "black": {"creator": "AJ Hikes / Daniel Quasar", "life": "1984- / 1985-", "year": "2017\u20132018", "meaningTitle": "Black \u2014 Inclusion and remembrance.", "meaningDesc": "Honoring LGBTQ+ people of color, those living with HIV, and the lives lost to AIDS.", "accent": "#3B3B3B", "side": "left"}, "intersex": {"creator": "Morgan Carpenter", "life": "1966-", "year": "2013", "meaningTitle": "Purple circle \u2014 Wholeness.", "meaningDesc": "The intersex flag\u2019s circle stands for wholeness, bodily autonomy, and the right to be who and how people want to be.", "accent": "#6F2C91", "side": "left"}, "chevron": {"creator": "Daniel Quasar", "life": "1985-", "year": "2018", "meaningTitle": "Chevron \u2014 Progress.", "meaningDesc": "The arrow shape emphasizes forward movement and the work that remains.", "accent": "#FFFFFF", "side": "left"}};
+stories.intersexField={...stories.intersex,creator:"Valentino Vecchietti",year:"2021",meaningTitle:"Yellow - Intersex inclusion.",meaningDesc:"The intersex-inclusive Progress Pride Flag incorporates the yellow field and purple circle of the 2013 intersex flag."};
+const sources = {"Gilbert Baker": {"page": "https://www.biography.com/activists/a20802828/gilbert-baker-pride-flag", "history": "https://www.nps.gov/people/gilbert-baker.htm"}, "Monica Helms": {"page": "https://www.acluga.org/news/board-member-monica-helms-featured-out-down-south-exhibition/", "history": "https://www.si.edu/stories/who-designed-transgender-flag"}, "AJ Hikes": {"page": "https://www.phillyvoice.com/amber-hikes-philly-office-lgbt-affairs-executive-director-resigns/", "history": "https://www.vam.ac.uk/articles/the-progress-pride-flag"}, "Daniel Quasar": {"page": "https://designsbydanielquasar.com/pages/freelance-and-commissions", "history": "https://www.vam.ac.uk/articles/the-progress-pride-flag"}, "Morgan Carpenter": {"page": "https://www.abc.net.au/triplej/programs/hack/what-its-like-growing-up-intersex/8331266", "history": "https://ihra.org.au/22773/an-intersex-flag/"}, "Valentino Vecchietti": {"page": "https://www.sbs.com.au/news/article/how-has-the-pride-flag-evolved-over-the-years/o8qh830c9", "history": "https://www.cooperhewitt.org/2023/06/20/intersex-inclusive-progress-pride-flag-at-the-smithsonian/"}, "AJ Hikes / Daniel Quasar": {"page": "https://www.phillyvoice.com/amber-hikes-philly-office-lgbt-affairs-executive-director-resigns/", "history": "https://www.vam.ac.uk/articles/the-progress-pride-flag"}};
+
+const $=id=>document.getElementById(id);
+const stage=$('stage'), words=$('words'), wrap=$('portraitWrap'), link=$('portraitSource'), caption=$('portraitCaption');
+const pieces=[...document.querySelectorAll('.piece')];
+const originals=pieces.map(p=>({fill:p.getAttribute('fill'),stroke:p.getAttribute('stroke')}));
+let current=null,timer=null,displayed=null,crossTimer=null;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function muted(c){if(!c || c==='none')return c;let h=c.replace('#','');if(h.length!==6)return c;let rgb=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16));let gray=.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];return '#'+[0,32,51].map(v=>Math.round(v*.78+gray*.22).toString(16).padStart(2,'0')).join('')}
+function outline(key){const layer=$('hoverOutline');layer.replaceChildren();if(!key)return;const p=pieces.find(v=>v.dataset.key===key);if(!p)return;let d;if(p.tagName==='rect'){const x=+p.getAttribute('x'),r=x+220,y=t=>610-Math.abs(t-800)*280/660;d=`M${x} ${y(x)} L${r} ${y(r)} V900 H${x} Z`;}else if(p.tagName==='circle'){d=[75,93].map(r=>`M ${800-r} 124 a ${r} ${r} 0 1 0 ${2*r} 0 a ${r} ${r} 0 1 0 ${-2*r} 0`).join(' ');}else{d=p.getAttribute('d');if(key==='intersexField')d+=' M707 124 a93 93 0 1 0 186 0 a93 93 0 1 0 -186 0';}const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('d',d);e.setAttribute('class','hover-outline');layer.append(e);}
+function paint(key){outline(key);pieces.forEach((p,i)=>{const selected=p.dataset.key===key; p.classList.toggle('selected',selected);for(const a of ['fill','stroke']){let c=originals[i][a];if(c!==null)p.setAttribute(a,(!key||selected)?c:muted(c))}})}
+const bakerPortraits={left:$('portrait').src,right:new URL(new URL("assets/queer_pps_v090/gilbert_baker_alternate.png",document.baseURI).href,document.baseURI).href};
+const valentinoPortrait=new URL(new URL("assets/queer_pps_v090/valentino_vecchietti.png",document.baseURI).href,document.baseURI).href;
+const monicaPortrait=new URL(new URL("assets/queer_pps_v090/monica_helms.png",document.baseURI).href,document.baseURI).href;
+const carpenterPortrait=new URL(new URL("assets/queer_pps_v090/morgan_carpenter.png",document.baseURI).href,document.baseURI).href;
+const quasarPortrait=$('creatorPair').querySelectorAll('img')[1].src;
+const amberPortrait=$('creatorPair').querySelector('img').src;
+const leftStripes=new Set(['violet','indigo','green']);
+const rightStripes=new Set(['yellow','orange','red']);
+const meaningGroup=$('meaningGroup'), memorial=$('memorial'), creatorLinks=$('creatorLinks');
+const bios={"Gilbert Baker": "Design Unveiled in 1978\nGilbert Baker (1951-2017)\nCreated a positive, unifying symbol of pride, celebrating the diversity and visibility of the LGBTQ+ community.", "Monica Helms": "Design Unveiled in 2000\nMonica Helms (1951-)\nCreated a flag to give transgender people a recognizable symbol of identity, visibility, and belonging.", "AJ Hikes": "Design Unveiled in 2017\nAJ Hikes (1984-)\nChampioned racial inclusion, ensuring Black and Brown LGBTQ+ people were explicitly represented within the Pride flag.", "Daniel Quasar": "Design Unveiled in 2018\nDaniel Quasar (1985-)\nHighlighted marginalized communities, remembered those lost to AIDS, and called attention to the progress still needed.", "Morgan Carpenter": "Design Unveiled in 2013\nMorgan Carpenter\nDesigned a symbol of wholeness and bodily autonomy, affirming intersex people’s right to determine their own lives.", "Valentino Vecchietti": "Design Unveiled in 2021\nValentino Vecchietti\nIncorporated intersex symbolism to increase visibility and recognition of the human rights of intersex people."};
+$('creatorPair').querySelectorAll('figcaption').forEach((f,i)=>f.textContent=bios[i?'Daniel Quasar':'AJ Hikes']);
+function group(key){return leftStripes.has(key)?'baker-right':rightStripes.has(key)?'baker-left':['pink','blue','white'].includes(key)?'monica':null}
+function show(key,onlyMeaning=false){if(current!==key)return;const s=stories[key];const g=group(key);const valentino=key==='intersexField';const carpenter=key==='intersex';const baker=!!g&&g.startsWith('baker-');const monica=g==='monica';const side=(valentino||carpenter)?'right':monica?'right':g?(g==='baker-right'?'right':'left'):s.side;
+if(!onlyMeaning){const single=baker||monica||valentino||carpenter||key==='brown'||key==='chevron';const showCaption=single;if(single){const next=carpenter?carpenterPortrait:valentino?valentinoPortrait:baker?bakerPortraits[side]:monica?monicaPortrait:key==='chevron'?quasarPortrait:amberPortrait;if($('portrait').src!==next)$('portrait').src=next;$('portrait').alt=valentino?'Valentino Vecchietti':s.creator;}wrap.className='portrait-wrap '+side+(g==='baker-right'?' tambourine':'')+(single?' has-caption':'')+(monica?' monica':'')+(valentino?' valentino':'')+(carpenter?' carpenter':'');words.className='words '+(side==='left'?'right':'left')+(baker?' baker':'');
+$('year').textContent=s.year;$('name').textContent=single||key==='black'?'':(bios[s.creator]||s.creator);$('life').textContent='';
+caption.hidden=!showCaption;caption.textContent=showCaption?bios[valentino?'Valentino Vecchietti':s.creator]:'';
+wrap.style.visibility=single?'visible':'hidden';wrap.style.opacity=single?'1':'0';
+link.hidden=single||key==='black'||!sources[s.creator];if(!link.hidden){link.href=g==='baker-right'?'https://elpais.com/cultura/2017/06/02/actualidad/1496354435_812969.html':sources[s.creator].page;link.textContent=g==='baker-right'?'Selected alternate portrait — source':'View creator portrait source';}
+memorial.hidden=key!=='black';creatorLinks.hidden=true;$('creatorPair').hidden=key!=='black';$('creatorPair').style.opacity='1';stage.classList.toggle('black-state',key==='black');
+$('note').textContent=baker?(g==='baker-right'?'Gilbert Baker · alternate photograph, background masked. Private proposal; rights unverified.':'Original facial photograph; AI-assisted clothing extension. Attribution and permissions unverified.'):key==='black'?'AI-assisted memorial adaptation; original creator photos masked.':monica?'AI-assisted portrait and flag reconstruction; attribution and permissions unverified.':valentino?'Valentino Vecchietti - source photograph masked; rights unverified. Original intersex flag: Morgan Carpenter, 2013.':key==='brown'?'AJ Hikes · original photograph, background masked.':key==='chevron'?'Daniel Quasar · AI-assisted portrait extension.':carpenter?'Morgan Carpenter · user-supplied masked portrait; rights unverified.':'Creator portrait not embedded; source link provided.';
+$('portrait').title=$('note').textContent;
+$('note').hidden=baker||monica||valentino||carpenter||key==='brown';
+}
+$('meaning').textContent=s.meaningTitle;$('desc').textContent=s.meaningDesc;meaningGroup.style.opacity='1';words.style.opacity='1';displayed=key;
+}
+function finishCrossfade(){clearTimeout(crossTimer);crossTimer=null;stage.classList.remove('crossfade');memorial.classList.remove('outgoing');memorial.style.opacity='';if(displayed!=='black')memorial.hidden=true;}
+function crossfadeBrown(){
+  show('brown');
+  stage.classList.add('crossfade');
+  memorial.hidden=false;memorial.classList.add('outgoing');memorial.style.opacity='1';
+  for(const e of [words,wrap]){e.style.transition='none';e.style.opacity='0';}
+  meaningGroup.style.opacity='1';
+  void stage.offsetWidth;
+  for(const e of [words,wrap]){e.style.transition='';e.style.opacity='1';}
+  memorial.style.opacity='0';
+  crossTimer=setTimeout(finishCrossfade,1500);
+}
+function select(key){if(!stories[key]||current===key)return;clearTimeout(timer);if(crossTimer!==null)finishCrossfade();current=key;stage.classList.add('active');paint(key);if(displayed==='black'&&key==='brown'&&!reduced.matches){crossfadeBrown();return;}const same=!!group(key)&&group(key)===group(displayed);
+if(same){words.style.opacity='1';wrap.style.opacity='1';meaningGroup.style.opacity='0';timer=setTimeout(()=>show(key,true),reduced.matches?0:600)}else{words.style.opacity='0';wrap.style.opacity='0';$('creatorPair').style.opacity='0';meaningGroup.style.opacity='0';timer=setTimeout(()=>show(key),displayed&&!reduced.matches?600:0)}}
+function clear(){clearTimeout(timer);if(crossTimer!==null)finishCrossfade();$('note').hidden=false;current=null;displayed=null;stage.classList.remove('active','black-state');paint(null);words.style.opacity='0';wrap.style.opacity='0';wrap.className='portrait-wrap';caption.hidden=true;caption.textContent='';meaningGroup.style.opacity='0';link.hidden=true;memorial.hidden=true;creatorLinks.hidden=true;$('creatorPair').hidden=true;$('note').textContent='Select a Color'}
+pieces.forEach(p=>{p.setAttribute('tabindex','0');p.setAttribute('role','button');p.setAttribute('aria-label',stories[p.dataset.key].meaningTitle);p.addEventListener('mouseenter',()=>{select(p.dataset.key);outline(p.dataset.key)});p.addEventListener('mouseleave',()=>outline(null));p.addEventListener('focus',()=>select(p.dataset.key));p.addEventListener('click',()=>select(p.dataset.key));p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(p.dataset.key)}})});
+stage.addEventListener('mouseleave',clear);$('flagBackground').addEventListener('mouseenter',clear);document.addEventListener('keydown',e=>{if(e.key==='Escape')clear()});
+
+// v0.8.2: use device signals, not iframe width, to select presentation.
+const touchQuery=matchMedia('(pointer:coarse)');
+function isMobileDevice(){const ua=navigator.userAgent;return /Android|iPhone|iPod|iPad|Windows Phone/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||(touchQuery.matches&&navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<=1024);}
+const mobileSvg=stage.querySelector('svg').cloneNode(true);
+mobileSvg.setAttribute('viewBox','140 0 1320 900');
+// Keep all chevron paths and circle unchanged; only extend the six stripe rectangles and their clip.
+function fitMobileFlag(){const box=$('mobileCanvas').getBoundingClientRect();if(!box.width||!box.height)return;const h=Math.max(900,1320*box.height/box.width);mobileSvg.setAttribute('viewBox',`140 0 1320 ${h}`);mobileSvg.querySelector('clipPath path').setAttribute('d',`M140 330 L800 610 L1460 330 L1460 ${h} L140 ${h} Z`);mobileSvg.querySelectorAll('rect').forEach(r=>r.setAttribute('height',h));}
+new ResizeObserver(fitMobileFlag).observe($('mobileCanvas'));
+mobileSvg.querySelector('#rainbowClip').id='mobileRainbowClip';
+mobileSvg.querySelector('[clip-path]').setAttribute('clip-path','url(#mobileRainbowClip)');
+mobileSvg.querySelector('#flagBackground').removeAttribute('id');
+mobileSvg.querySelector('#hoverOutline').remove();
+$('mobileFlag').append(mobileSvg);
+const mobilePieces=[...mobileSvg.querySelectorAll('.piece')];
+
+const mobileNames={violet:'Violet',indigo:'Blue',green:'Green',yellow:'Yellow',orange:'Orange',red:'Red',black:'Black',brown:'Brown',blue:'Light blue',pink:'Pink',white:'White',intersexField:'Intersex yellow',intersex:'Purple circle'};
+const mobileImages={'Monica Helms':monicaPortrait,'AJ Hikes':amberPortrait,'Daniel Quasar':quasarPortrait,'Morgan Carpenter':carpenterPortrait,'Valentino Vecchietti':valentinoPortrait};
+const mobileMemorial=memorial.querySelector('img').src;
+let mobileCurrent=null;
+function mobileFigure(name,src,description,source,cls=''){
+ const f=document.createElement('figure');f.className=cls;
+ const img=document.createElement('img');img.src=src;img.alt=name;f.append(img);
+ const cap=document.createElement('figcaption');cap.textContent=description;f.append(cap);
+ if(source){const a=document.createElement('a');a.href=source;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Historical source';f.append(a)}
+ $('mobilePhotos').append(f);
+}
+function mobileSelect(key){
+ const s=stories[key];if(!s)return;mobileCurrent=key;const card=$('mobileCard');card.classList.toggle('subject-left',rightStripes.has(key)||key==='brown');card.classList.toggle('black-composition',key==='black');
+ mobilePieces.forEach((p,i)=>{const on=p.dataset.key===key;p.setAttribute('aria-pressed',String(on));for(const a of ['fill','stroke']){const c=originals[i][a];if(c!==null)p.setAttribute(a,on?c:muted(c))}});
+
+ $('mobileYear').textContent=s.year;$('mobileMeaning').textContent=s.meaningTitle;$('mobileDesc').textContent=s.meaningDesc;
+ const photos=$('mobilePhotos');photos.replaceChildren();photos.classList.toggle('paired',key==='black');
+ if(key==='black'){
+ mobileFigure('Washington DC AIDS Memorial Quilt',mobileMemorial,'Washington DC AIDS Memorial Quilt',null,'mobile-memorial');
+ for(const n of ['AJ Hikes','Daniel Quasar'])mobileFigure(n,mobileImages[n],bios[n],sources[n].history);
+ }else{const n=s.creator;const src=n==='Gilbert Baker'?bakerPortraits[leftStripes.has(key)?'right':'left']:mobileImages[n];if(src)mobileFigure(n,src,bios[n]||n,sources[n]?.history,n==='Valentino Vecchietti'?'mobile-valentino':'')}
+ $('mobileCredit').textContent=key==='black'?'AI-assisted memorial adaptation; not an unaltered archival photograph. Image permissions and biographical details remain subject to review.':'Private review; image permissions and biographical details remain subject to verification.';
+ $('mobileCard').hidden=false;
+ card.classList.remove('mobile-reveal');void card.offsetWidth;card.classList.add('mobile-reveal');
+}
+
+const sequence=['violet','indigo','green','yellow','orange','red','black','brown','blue','pink','white','intersexField','intersex'];
+mobileSvg.setAttribute('aria-label','Interactive flag. Tap a color to pause and read; tap that color again to resume.');
+mobilePieces.forEach(p=>{p.setAttribute('tabindex','0');p.setAttribute('role','button');p.setAttribute('aria-label',stories[p.dataset.key].meaningTitle);p.addEventListener('click',()=>manualSlide(sequence.indexOf(p.dataset.key)));p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();manualSlide(sequence.indexOf(p.dataset.key));}})});
+let slide=-1,playing=false,autoTimer=null;
+function stopTimer(){clearTimeout(autoTimer);autoTimer=null;}
+function mobileClear(){mobileCurrent=null;mobilePieces.forEach((p,i)=>{p.setAttribute('aria-pressed','false');for(const a of ['fill','stroke']){const c=originals[i][a];if(c!==null)p.setAttribute(a,c)}});$('mobileCard').hidden=true;$('mobilePhotos').replaceChildren();}
+const MOBILE_INTERVAL=2000;
+function schedule(){stopTimer();if(!playing||document.hidden||!isMobileDevice())return;autoTimer=setTimeout(()=>showSlide(slide<0?0:(slide+1)%sequence.length),slide<0?1500:MOBILE_INTERVAL);}
+function showSlide(i){stopTimer();slide=i;if(i<0)mobileClear();else mobileSelect(sequence[i]);schedule();}
+function startMobile(){playing=!reduced.matches;showSlide(-1);}
+function manualSlide(i){if(i<0||i>=sequence.length)return;if(!playing&&slide===i){playing=true;schedule();return;}playing=false;stopTimer();if(slide!==i)showSlide(i);}
+// No toolbar. Only deliberate flag selection changes playback state.
+// A source link also pauses playback so the reader can return to the same subject.
+$('mobileCard').addEventListener('click',e=>{if(e.target.closest('a')){playing=false;stopTimer();}});
+// Preload shared approved assets so the two-second sequence does not wait on each download.
+if(isMobileDevice())for(const src of [...Object.values(bakerPortraits),...Object.values(mobileImages),mobileMemorial]){const img=new Image();img.src=src;}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopTimer();else schedule()});
+function applyMode(){const mobile=isMobileDevice();const was=document.documentElement.classList.contains('mobile-mode');document.documentElement.classList.toggle('mobile-mode',mobile);if(mobile&&!was){clear();startMobile()}else if(!mobile&&was){playing=false;stopTimer();mobileClear();clear()}}
+touchQuery.addEventListener('change',applyMode);applyMode();
+</script></body></html>
