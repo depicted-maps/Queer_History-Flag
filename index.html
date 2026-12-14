@@ -177,7 +177,7 @@ html.mobile-mode body{display:block;width:100%;align-items:normal;justify-items:
 #mobilePhotos .mobile-memorial img{mask-image:linear-gradient(to top,transparent,#000 5%);-webkit-mask-image:linear-gradient(to top,transparent,#000 5%)}
 #mobileCard.black-composition figcaption{font-size:clamp(10px,2.9cqw,14px)}
 #mobileCard.black-composition #mobilePhotos a{font-size:10px}
-.mobile-reveal{animation:mobileReveal .8s ease both}
+.mobile-reveal{animation:mobileReveal 2.0s ease both}
 @keyframes mobileReveal{from{opacity:.15}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.mobile-reveal{animation:none}}
 @media(orientation:landscape) and (max-height:550px){
@@ -318,7 +318,7 @@ mobilePieces.forEach(p=>{p.setAttribute('tabindex','0');p.setAttribute('role','b
 let slide=-1,playing=false,autoTimer=null;
 function stopTimer(){clearTimeout(autoTimer);autoTimer=null;}
 function mobileClear(){mobileCurrent=null;mobilePieces.forEach((p,i)=>{p.setAttribute('aria-pressed','false');for(const a of ['fill','stroke']){const c=originals[i][a];if(c!==null)p.setAttribute(a,c)}});$('mobileCard').hidden=true;$('mobilePhotos').replaceChildren();}
-const MOBILE_INTERVAL=2400;
+const MOBILE_INTERVAL=5000;
 function schedule(){stopTimer();if(!playing||document.hidden||!isMobileDevice())return;autoTimer=setTimeout(()=>showSlide(slide<0?0:(slide+1)%sequence.length),slide<0?1500:MOBILE_INTERVAL);}
 function showSlide(i){stopTimer();slide=i;if(i<0)mobileClear();else mobileSelect(sequence[i]);schedule();}
 function startMobile(){playing=!reduced.matches;showSlide(-1);}
