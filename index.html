@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Queer_PPS_PoC — People Behind the Colors · Version 0.9.2</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Queer_PPS_PoC — People Behind the Colors · Version 0.9.3</title><style>
 *{box-sizing:border-box}
 html,body{margin:0;background:#002033;min-height:100%;font-family:Georgia, 'Times New Roman', serif;color:#fff}
 body{display:grid;place-items:center;min-height:100vh}
@@ -200,6 +200,32 @@ html.mobile-mode body{display:block;width:100%;align-items:normal;justify-items:
 .mobile-compact #mobileEmbedCaption{display:block;text-align:center;font:clamp(12px,3.6vw,18px)/1.2 Georgia,serif;color:#fff;padding:5px 0 7px;margin:0}
 .mobile-compact #mobileFlag .piece{transition:fill 2.8s ease,stroke 2.8s ease}
 @media(prefers-reduced-motion:reduce){.mobile-compact #mobileFlag .piece{transition:none}}
+
+/* 0.9.3 — expanded mobile portrait only: protect flag geometry and rebalance remembrance. */
+@media (orientation:portrait){
+.mobile-mode:not(.mobile-compact) #mobileCard{
+  --symbol-clearance:0px;
+  padding-top:max(calc(3cqw + 45px),calc(var(--symbol-clearance) + 8px));
+  gap:4px;
+}
+.mobile-mode:not(.mobile-compact) #mobileYear{font-size:clamp(20px,6.8cqw,34px)}
+.mobile-mode:not(.mobile-compact) #mobileMeaning{font-size:clamp(19px,6.3cqw,32px);line-height:1.08}
+.mobile-mode:not(.mobile-compact) #mobileDesc{font-size:clamp(13px,3.9cqw,19px);line-height:1.2}
+.mobile-mode:not(.mobile-compact) #mobilePhotos figcaption{font-size:clamp(11px,3.25cqw,15px)}
+.mobile-mode:not(.mobile-compact) #mobileCard.black-composition #mobileMeaning{font-size:clamp(18px,5.9cqw,29px)}
+.mobile-mode:not(.mobile-compact) #mobileCard.black-composition #mobilePhotos{
+  grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1.25fr) minmax(0,1fr);gap:5px;
+}
+.mobile-mode:not(.mobile-compact) #mobileCard.black-composition #mobilePhotos .mobile-memorial{grid-column:1/-1;grid-row:2}
+.mobile-mode:not(.mobile-compact) #mobileCard.black-composition #mobilePhotos figure:nth-child(2){grid-column:1;grid-row:1}
+.mobile-mode:not(.mobile-compact) #mobileCard.black-composition #mobilePhotos figure:nth-child(3){grid-column:2;grid-row:1}
+.mobile-mode:not(.mobile-compact) #mobileCard.black-composition figcaption{font-size:clamp(10px,2.85cqw,13px);line-height:1.14;padding:0}
+.mobile-mode:not(.mobile-compact) #mobileCard.black-composition #mobilePhotos a{font-size:10px;padding:0}
+}
+@media (orientation:portrait) and (max-height:650px){
+.mobile-mode:not(.mobile-compact) #mobileExperience:has(#mobileCard.black-composition){height:100vh;height:100dvh;padding-top:clamp(12px,3vh,20px)}
+.mobile-mode:not(.mobile-compact) #mobileCard.black-composition #mobilePhotos{grid-template-rows:minmax(0,1.5fr) minmax(0,1fr)}
+}
 </style><!-- v0.7: full-product browser verification; v0.6: equal chevron thickness; v0.5: eight user-supplied final PNGs embedded unchanged. Captions are paraphrases, not direct quotations. Historical references: https://gilbertbaker.com/biography/ ; https://www.si.edu/stories/who-designed-transgender-flag ; https://www.vam.ac.uk/articles/the-progress-pride-flag ; https://morgancarpenter.com/intersex-flag/ ; https://www.cooperhewitt.org/2023/06/20/intersex-inclusive-progress-pride-flag-at-the-smithsonian/ . Existing lifespan placeholders for Hikes and Quasar remain provisional. Private review, image permissions unverified. -->
 </head><body><!-- V10 preview package. Provisional biographical placeholders retained where verification is still pending. Geographic and lifespan placeholders are unverified; population figures carried forward from prior research. Private proposal, not cleared for publication. Baker tambourine: user-supplied El País photograph, previously attributed to Astrid Stawiarz/Getty Images (credit not independently verified). AJ Hikes and Daniel Quasar: user-supplied photographs; photographer attribution pending. Version 8 embeds an AI-assisted reconstruction of Monica Helms holding her flag, including outpainted flag and clothing; not an unaltered archival photograph. Birth years for Hikes and Quasar supplied by user; verification pending. Version 7 adds name-and-lifespan captions beneath the Gilbert Baker portraits and lifts the portraits to leave clear room for those labels. Version 6 includes illustrative quilt texture extension, local alpha recovery, and reconstructed monument taper and marble color transition. Version 5 extends the monument and Quasar’s lower arm and seated body using illustrative reconstruction; not documentary evidence. Three new portraits: original pixels with background masks, no generative facial edits. Existing red-shirt Baker portrait: AI-assisted torso extension. Memorial: AI-assisted reconstruction of a user-supplied historical photograph, not unaltered documentary evidence. -->
 <h1 id="desktopHeading"></h1><main class="stage" id="stage"><svg aria-label="Interactive intersex-inclusive Progress Pride flag" viewBox="0 0 1600 900">
@@ -313,8 +339,20 @@ function mobileFigure(name,src,description,source,cls=''){
  if(source){const a=document.createElement('a');a.href=source;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Historical source';f.append(a)}
  $('mobilePhotos').append(f);
 }
+// Reserve the selected symbol's actual lower boundary, not a fixed screen assumption.
+function mobileSymbolClearance(key){
+ const card=$('mobileCard'),box=$('mobileCanvas').getBoundingClientRect();
+ const p=mobilePieces.find(v=>v.dataset.key===key);
+ let clearance=0;
+ if(p&&box.width&&box.height&&!leftStripes.has(key)&&!rightStripes.has(key)){
+  const b=p.getBoundingClientRect();clearance=Math.max(0,b.bottom-box.top);
+  if(key==='intersex')clearance+=9*box.width/1320;
+ }
+ card.style.setProperty('--symbol-clearance',clearance+'px');
+}
+new ResizeObserver(()=>{if(mobileCurrent)mobileSymbolClearance(mobileCurrent);}).observe($('mobileCanvas'));
 function mobileSelect(key){
- const s=stories[key];if(!s)return;mobileCurrent=key;const card=$('mobileCard');card.classList.toggle('subject-left',rightStripes.has(key)||key==='brown');card.classList.toggle('black-composition',key==='black');
+ const s=stories[key];if(!s)return;mobileCurrent=key;const card=$('mobileCard');mobileSymbolClearance(key);card.classList.toggle('subject-left',rightStripes.has(key)||key==='brown');card.classList.toggle('black-composition',key==='black');
  mobilePieces.forEach((p,i)=>{const on=p.dataset.key===key;p.setAttribute('aria-pressed',String(on));for(const a of ['fill','stroke']){const c=originals[i][a];if(c!==null)p.setAttribute(a,on?c:muted(c))}});
 
  $('mobileYear').textContent=s.year;$('mobileMeaning').textContent=s.meaningTitle;$('mobileDesc').textContent=s.meaningDesc;
@@ -334,7 +372,7 @@ mobilePieces.forEach(p=>{p.setAttribute('tabindex','0');p.setAttribute('role','b
 let slide=-1,playing=false,autoTimer=null;
 function stopTimer(){clearTimeout(autoTimer);autoTimer=null;}
 function mobileClear(){mobileCurrent=null;mobilePieces.forEach((p,i)=>{p.setAttribute('aria-pressed','false');for(const a of ['fill','stroke']){const c=originals[i][a];if(c!==null)p.setAttribute(a,c)}});$('mobileCard').hidden=true;$('mobilePhotos').replaceChildren();}
-const MOBILE_INTERVAL=8500;
+const MOBILE_INTERVAL=7000;
 function schedule(){stopTimer();if(!playing||document.hidden||!isMobileDevice())return;autoTimer=setTimeout(()=>showSlide(slide<0?0:(slide+1)%sequence.length),slide<0?1500:MOBILE_INTERVAL);}
 function showSlide(i){stopTimer();slide=i;if(i<0)mobileClear();else if(compactMode())paintCompact(sequence[i]);else mobileSelect(sequence[i]);schedule();}
 function startMobile(){playing=!reduced.matches;showSlide(compactMode()?-1:selectedFromHash());}
